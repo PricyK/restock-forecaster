@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-05-restock-forecaster-design.md`
 
-**Execution (chosen 2026-11-05):** Native, with `superpowers:executing-plans`, in one session on the MacBook. Status: Tasks 1 to 6 complete (see the ledger); Tasks 7 and 8 added 2026-11-05; Task 8 dropped 2026-11-10; Task 10 (TypeScript) added 2026-11-15.
+**Execution (chosen 2026-11-05):** Native, with `superpowers:executing-plans`, in one session on the MacBook. Status: **complete, 2026-12-02.** Tasks 1 to 7 and 9 to 13 are done (details in the ledger); Tasks 7 and 8 were added 2026-11-05, Task 8 was dropped 2026-11-10, Task 10 (TypeScript) was added 2026-11-15, and Task 13's video was skipped.
 
 ## Global Constraints
 
@@ -75,19 +75,19 @@ Muhammad does the steps marked **(you)**; Claude guides and does the rest.
 **Interfaces:**
 - Produces: a template app that opens inside the dev store admin; `bin/rails test` runs green.
 
-- [ ] **Step 1 (you): Mac basics.** `xcode-select --install`, install Homebrew, `brew install gh`, `gh auth login` as `PricyK`, set `git config --global user.name` and `user.email`, then `gh repo clone PricyK/restock-forecaster`.
-- [ ] **Step 2: Install tools.** Ruby at the version in the template's `.ruby-version` (via `mise`; never the macOS system Ruby), Node LTS, `npm i -g @shopify/cli`, `brew install ffmpeg`.
+- [x] **Step 1 (you): Mac basics.** `xcode-select --install`, install Homebrew, `brew install gh`, `gh auth login` as `PricyK`, set `git config --global user.name` and `user.email`, then `gh repo clone PricyK/restock-forecaster`.
+- [x] **Step 2: Install tools.** Ruby at the version in the template's `.ruby-version` (via `mise`; never the macOS system Ruby), Node LTS, `npm i -g @shopify/cli`, `brew install ffmpeg`.
   Verify: `ruby -v` (not `/usr/bin/ruby`), `node -v`, `shopify version` all print versions.
-- [ ] **Step 3 (you): Create a Shopify Partner account and a development store** (no test data option needed). Note the `*.myshopify.com` domain.
-- [ ] **Step 4: Scaffold.** `shopify app init --template=https://github.com/Shopify/shopify-app-template-ruby --name restock-forecaster` into a temp folder, then move its contents into the repo root (keep `docs/`). Set scopes in `shopify.app.toml` to `read_products,read_orders,read_inventory,write_products,write_orders,write_inventory`.
-- [ ] **Step 5: Install dependencies and set up the database** following the template README (`bundle install`, `npm install` in `web/frontend`, `bin/rails db:create db:migrate`).
-- [ ] **Step 6 (you + Claude): First run.** From repo root: `shopify app dev`, log in, pick the dev store, open the install link.
+- [x] **Step 3 (you): Create a Shopify Partner account and a development store** (no test data option needed). Note the `*.myshopify.com` domain.
+- [x] **Step 4: Scaffold.** `shopify app init --template=https://github.com/Shopify/shopify-app-template-ruby --name restock-forecaster` into a temp folder, then move its contents into the repo root (keep `docs/`). Set scopes in `shopify.app.toml` to `read_products,read_orders,read_inventory,write_products,write_orders,write_inventory`.
+- [x] **Step 5: Install dependencies and set up the database** following the template README (`bundle install`, `npm install` in `web/frontend`, `bin/rails db:create db:migrate`).
+- [x] **Step 6 (you + Claude): First run.** From repo root: `shopify app dev`, log in, pick the dev store, open the install link.
   Expected: the template's home page loads inside the Shopify admin.
-- [ ] **Step 7: Check the API version** the template uses (`config/initializers/shopify_app.rb`). If the newest stable version works, use it; otherwise keep the template's. Write the choice in `docs/study-guide.md`.
-- [ ] **Step 8: Run template tests.** `bin/rails test` → all pass.
-- [ ] **Step 9: Commit.** `git add -A`, `git commit -m "chore: scaffold from Shopify Ruby app template"`.
-- [ ] **Step 10: Explain.** Start `docs/study-guide.md` with: what Ruby version managers, Rails, the Shopify CLI, and the template each do; how OAuth install works at a high level; the folder layout. Commit.
-- [ ] **Step 11: Push.** Confirm `.gitignore` excludes `.env`, `*.sqlite3`, `node_modules`, `log/`, `tmp/`, then `git push`. The repo is already public.
+- [x] **Step 7: Check the API version** the template uses (`config/initializers/shopify_app.rb`). If the newest stable version works, use it; otherwise keep the template's. Write the choice in `docs/study-guide.md`.
+- [x] **Step 8: Run template tests.** `bin/rails test` → all pass.
+- [x] **Step 9: Commit.** `git add -A`, `git commit -m "chore: scaffold from Shopify Ruby app template"`.
+- [x] **Step 10: Explain.** Start `docs/study-guide.md` with: what Ruby version managers, Rails, the Shopify CLI, and the template each do; how OAuth install works at a high level; the folder layout. Commit.
+- [x] **Step 11: Push.** Confirm `.gitignore` excludes `.env`, `*.sqlite3`, `node_modules`, `log/`, `tmp/`, then `git push`. The repo is already public.
   Expected: the scaffold shows on GitHub.
 
 **Every later task's last step is `git push`** (not repeated below).
@@ -113,7 +113,7 @@ Muhammad does the steps marked **(you)**; Claude guides and does the rest.
   - Rules: `daily_rate = units / 30.0`; `days_left = (inventory / daily_rate).floor` when rate > 0 and inventory > 0; `run_out_date = today + days_left`; risk uses the floored `days_left`; out of stock (inventory ≤ 0) gives `days_left: 0`, `run_out_date: today`.
   - Sort: out_of_stock first, then `days_left` ascending, then no_recent_sales last; ties by `product_title`.
 
-- [ ] **Step 1: Write the failing tests.** Helper `v(id, inventory)` builds a variant hash with `product_title: id`.
+- [x] **Step 1: Write the failing tests.** Helper `v(id, inventory)` builds a variant hash with `product_title: id`.
 
 ```ruby
 TODAY = Date.new(2026, 11, 10)
@@ -159,11 +159,11 @@ test "ties sort by product title" do
 end
 ```
 
-- [ ] **Step 2: Run and see them fail.** `bin/rails test test/services/forecast_test.rb` → FAIL, `uninitialized constant Forecast`.
-- [ ] **Step 3: Implement `Forecast.call`** in `web/app/services/forecast.rb` per the Interfaces block. Sort with a key array: `[rank_of_risk_group, days_left || 0, product_title]` where out_of_stock = 0, dated risks = 1, no_recent_sales = 2.
-- [ ] **Step 4: Run tests.** Same command → all PASS.
-- [ ] **Step 5: Commit.** `git commit -m "feat: add Forecast with risk rules and sorting"`
-- [ ] **Step 6: Explain.** Append "Forecast" section to the study guide: Ruby hashes, `Date`, `.floor`, `sort_by`, why the math is isolated from Shopify (easy to test). Commit.
+- [x] **Step 2: Run and see them fail.** `bin/rails test test/services/forecast_test.rb` → FAIL, `uninitialized constant Forecast`.
+- [x] **Step 3: Implement `Forecast.call`** in `web/app/services/forecast.rb` per the Interfaces block. Sort with a key array: `[rank_of_risk_group, days_left || 0, product_title]` where out_of_stock = 0, dated risks = 1, no_recent_sales = 2.
+- [x] **Step 4: Run tests.** Same command → all PASS.
+- [x] **Step 5: Commit.** `git commit -m "feat: add Forecast with risk rules and sorting"`
+- [x] **Step 6: Explain.** Append "Forecast" section to the study guide: Ruby hashes, `Date`, `.floor`, `sort_by`, why the math is isolated from Shopify (easy to test). Commit.
 
 ---
 
@@ -185,7 +185,7 @@ Do this before the API reader so the risky Shopify assumptions (backdated `proce
     10 orders at `now - (3*i + 1.5) days` for i in 0..9. Per order: A 1 qty for 10 orders = 10 total; B 6; C alternates 4 and 5 (45 total); D 3. E never appears.
   - `rake restock:seed SHOP=<domain>.myshopify.com`
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
 ```ruby
 NOW = Time.utc(2026, 11, 10, 12)
@@ -208,21 +208,21 @@ test "every product has a unique key" do
 end
 ```
 
-- [ ] **Step 2: Run and see them fail.** `bin/rails test test/services/seed_scenario_test.rb` → FAIL.
-- [ ] **Step 3: Implement `SeedScenario`** per the Interfaces block.
-- [ ] **Step 4: Run tests** → PASS.
-- [ ] **Step 5: Implement `restock:seed`** in `web/lib/tasks/restock.rake`:
+- [x] **Step 2: Run and see them fail.** `bin/rails test test/services/seed_scenario_test.rb` → FAIL.
+- [x] **Step 3: Implement `SeedScenario`** per the Interfaces block.
+- [x] **Step 4: Run tests** → PASS.
+- [x] **Step 5: Implement `restock:seed`** in `web/lib/tasks/restock.rake`:
   1. Load the shop's stored token from the template's `Shop` model by `SHOP`; build a `ShopifyAPI::Auth::Session` and a GraphQL Admin client. Abort with a clear message if the shop is not installed.
   2. Delete products matching `tag:restock-seed` (`productDelete`).
   3. Create each scenario product with one variant, inventory tracked, quantity set at the store's first location (`productSet` or `productCreate` + `inventorySetQuantities`).
   4. Create each scenario order with `orderCreate`: `processedAt`, line items by variant id, a test/manual transaction marked paid, **inventory behaviour that does not change stock** (bypass).
   5. Sleep between orders to stay under the dev store rate limit; on a throttle error, wait and retry the same order. Print progress.
   `shortcut:` comment on the retry: fixed wait, not exponential; fine for 10 orders.
-- [ ] **Step 6: Run against the dev store.** `SHOP=<domain> bin/rails restock:seed`.
+- [x] **Step 6: Run against the dev store.** `SHOP=<domain> bin/rails restock:seed`.
   Expected: 5 products in admin with stock 0/6/20/100/25; 10 orders in admin with dates spread over the last 30 days; stock unchanged after orders. If `processedAt` is ignored or stock changes, stop and record what happened in the study guide before adjusting.
-- [ ] **Step 7: Run it a second time.** Expected: still exactly 5 seed products (old ones deleted, recreated).
-- [ ] **Step 8: Commit.** `git commit -m "feat: add demo seed scenario and restock:seed task"`
-- [ ] **Step 9: Explain.** Study guide section: GraphQL mutations, why orders are backdated, why stock is bypassed, the rate limit. Commit.
+- [x] **Step 7: Run it a second time.** Expected: still exactly 5 seed products (old ones deleted, recreated).
+- [x] **Step 8: Commit.** `git commit -m "feat: add demo seed scenario and restock:seed task"`
+- [x] **Step 9: Explain.** Study guide section: GraphQL mutations, why orders are backdated, why stock is bypassed, the rate limit. Commit.
 
 ---
 
@@ -241,7 +241,7 @@ end
   - `ShopifyStoreData::Error < StandardError`, raised when the response has top-level GraphQL `errors`.
   - `shortcut:` comments: refunds are not subtracted; line items beyond 250 per order are ignored.
 
-- [ ] **Step 1: Write the failing tests** with a `FakeClient` that returns queued response bodies and records the variables it received.
+- [x] **Step 1: Write the failing tests** with a `FakeClient` that returns queued response bodies and records the variables it received.
 
 ```ruby
 test "maps variants to forecast input" do
@@ -293,12 +293,12 @@ test "raises on GraphQL errors" do
 end
 ```
 
-- [ ] **Step 2: Run and see them fail.** `bin/rails test test/services/shopify_store_data_test.rb` → FAIL.
-- [ ] **Step 3: Implement `ShopifyStoreData`** per the Interfaces block. Queries are heredoc strings in the class.
-- [ ] **Step 4: Run tests** → PASS.
-- [ ] **Step 5: Live check** in `bin/rails console` with the dev store session: `units_sold(since: 30.days.ago.to_date)` matches the seed (A 10, B 60, C 45, D 30 by variant).
-- [ ] **Step 6: Commit.** `git commit -m "feat: read variants and recent sales from GraphQL Admin API"`
-- [ ] **Step 7: Explain.** Study guide: GraphQL queries vs REST, cursor pagination, gids, why cancelled orders are skipped. Commit.
+- [x] **Step 2: Run and see them fail.** `bin/rails test test/services/shopify_store_data_test.rb` → FAIL.
+- [x] **Step 3: Implement `ShopifyStoreData`** per the Interfaces block. Queries are heredoc strings in the class.
+- [x] **Step 4: Run tests** → PASS.
+- [x] **Step 5: Live check** in `bin/rails console` with the dev store session: `units_sold(since: 30.days.ago.to_date)` matches the seed (A 10, B 60, C 45, D 30 by variant).
+- [x] **Step 6: Commit.** `git commit -m "feat: read variants and recent sales from GraphQL Admin API"`
+- [x] **Step 7: Explain.** Study guide: GraphQL queries vs REST, cursor pagination, gids, why cancelled orders are skipped. Commit.
 
 ---
 
@@ -315,7 +315,7 @@ end
 - Inherits from the same authenticated base controller the template's example `ProductsController` uses, and builds its GraphQL client the same way.
 - `today = Date.current`. `shortcut:` comment: uses server time zone, not the shop's; fine for a demo.
 
-- [ ] **Step 1: Write the failing tests.** Follow the template's existing controller test for authentication setup. Stub `ShopifyStoreData.new` to return a double.
+- [x] **Step 1: Write the failing tests.** Follow the template's existing controller test for authentication setup. Stub `ShopifyStoreData.new` to return a double.
 
 ```ruby
 test "returns forecast rows" do
@@ -340,11 +340,11 @@ test "passes a 30 day window" do
 end
 ```
 
-- [ ] **Step 2: Run and see them fail.** `bin/rails test test/controllers/forecasts_controller_test.rb` → FAIL.
-- [ ] **Step 3: Implement** the controller and route.
-- [ ] **Step 4: Run all tests.** `bin/rails test` → all PASS.
-- [ ] **Step 5: Commit.** `git commit -m "feat: add /api/forecast endpoint"`
-- [ ] **Step 6: Explain.** Study guide: routes → controller → services → JSON; how the session token authenticates the request; why 502. Commit.
+- [x] **Step 2: Run and see them fail.** `bin/rails test test/controllers/forecasts_controller_test.rb` → FAIL.
+- [x] **Step 3: Implement** the controller and route.
+- [x] **Step 4: Run all tests.** `bin/rails test` → all PASS.
+- [x] **Step 5: Commit.** `git commit -m "feat: add /api/forecast endpoint"`
+- [x] **Step 6: Explain.** Study guide: routes → controller → services → JSON; how the session token authenticates the request; why 502. Commit.
 
 ---
 
@@ -358,12 +358,12 @@ end
 - Consumes: `GET /api/forecast` (Task 5), fetched with the template's authenticated query hook (as the template's example card does).
 - Produces: the app's home page.
 
-- [ ] **Step 1: Build the page** with Polaris `Page` (title "Restock Forecaster", primary action "Refresh" that refetches), a summary line ("2 critical · 1 warning · 1 out of stock"), and an `IndexTable` (or `DataTable`) with columns Product, Variant, SKU, Stock, Sold/day, Days left, Runs out, Risk. Risk uses `Badge`: out_of_stock `critical` tone "Out of stock", critical `critical` "Critical", warning `warning` "Warning", ok `success` "OK", no_recent_sales no tone "No recent sales". Rows keep the API's order.
+- [x] **Step 1: Build the page** with Polaris `Page` (title "Restock Forecaster", primary action "Refresh" that refetches), a summary line ("2 critical · 1 warning · 1 out of stock"), and an `IndexTable` (or `DataTable`) with columns Product, Variant, SKU, Stock, Sold/day, Days left, Runs out, Risk. Risk uses `Badge`: out_of_stock `critical` tone "Out of stock", critical `critical` "Critical", warning `warning` "Warning", ok `success` "OK", no_recent_sales no tone "No recent sales". Rows keep the API's order.
   States: loading → `SkeletonBodyText` or spinner; error → `Banner` tone critical with the API's error text and a retry; empty rows → `EmptyState` "No products yet".
-- [ ] **Step 2: Manual check** with `shopify app dev`: seeded store shows rows A, B, C, D, E in that order with the expected values from the spec's seed table; Refresh refetches.
-- [ ] **Step 3: Remove unused template example code** (if any), run `bin/rails test` → PASS.
-- [ ] **Step 4: Commit.** `git commit -m "feat: add at-risk products page"`
-- [ ] **Step 5: Explain.** Study guide: React components, props, hooks, how Polaris and App Bridge fit, how the page talks to Rails. Commit.
+- [x] **Step 2: Manual check** with `shopify app dev`: seeded store shows rows A, B, C, D, E in that order with the expected values from the spec's seed table; Refresh refetches.
+- [x] **Step 3: Remove unused template example code** (if any), run `bin/rails test` → PASS.
+- [x] **Step 4: Commit.** `git commit -m "feat: add at-risk products page"`
+- [x] **Step 5: Explain.** Study guide: React components, props, hooks, how Polaris and App Bridge fit, how the page talks to Rails. Commit.
 
 ---
 
@@ -392,9 +392,9 @@ Spec: "Sales history window", the seed bullet about the 6 older orders, and the 
   - `fetchJson(url) -> Promise<body>` (in `web/frontend/utils/fetchJson.js`) throws `Error(body.error || FALLBACK_ERROR)` when the response is not OK. It replaces `fetchForecast`.
   - `SalesChart({ points, description })` and `SalesHistoryModal({ row, onClose })`, where `row` is a forecast row or `null`.
 
-- [ ] **Step 1: Same 30 days for the table and the chart.** In `forecasts_controller_test.rb`, change "passes a 30 day window" to expect `since: Date.new(2026, 10, 12)`. Run `bin/rails test test/controllers/forecasts_controller_test.rb` → 1 failure (it gets Oct 11). Change the controller to `since: today - (Forecast::WINDOW_DAYS - 1)`. Run again → PASS.
+- [x] **Step 1: Same 30 days for the table and the chart.** In `forecasts_controller_test.rb`, change "passes a 30 day window" to expect `since: Date.new(2026, 10, 12)`. Run `bin/rails test test/controllers/forecasts_controller_test.rb` → 1 failure (it gets Oct 11). Change the controller to `since: today - (Forecast::WINDOW_DAYS - 1)`. Run again → PASS.
 
-- [ ] **Step 2: Write the `SalesHistory` tests** in `web/test/services/sales_history_test.rb`, with `TODAY = Date.new(2026, 11, 10)` and the helper `def range(label, daily) = SalesHistory.call(daily_units: daily, today: TODAY).find { _1[:label] == label }[:points]`:
+- [x] **Step 2: Write the `SalesHistory` tests** in `web/test/services/sales_history_test.rb`, with `TODAY = Date.new(2026, 11, 10)` and the helper `def range(label, daily) = SalesHistory.call(daily_units: daily, today: TODAY).find { _1[:label] == label }[:points]`:
 
 ```ruby
 test "has three ranges of 7, 30 and 8 points" do
@@ -422,10 +422,10 @@ test "weeks are 7 day totals and the last one ends today" do
 end
 ```
 
-- [ ] **Step 3: Run them.** `bin/rails test test/services/sales_history_test.rb` → FAIL (`NameError: uninitialized constant SalesHistory`).
-- [ ] **Step 4: Implement `SalesHistory < ApplicationService`** in `web/app/services/sales_history.rb`, with no Shopify code (like `Forecast`). Run again → 4 PASS.
+- [x] **Step 3: Run them.** `bin/rails test test/services/sales_history_test.rb` → FAIL (`NameError: uninitialized constant SalesHistory`).
+- [x] **Step 4: Implement `SalesHistory < ApplicationService`** in `web/app/services/sales_history.rb`, with no Shopify code (like `Forecast`). Run again → 4 PASS.
 
-- [ ] **Step 5: Write the `daily_units` tests** in `shopify_store_data_test.rb`. Give the `order` helper a `processed_at: "2026-11-05T15:00:00Z"` keyword that it puts under `"processedAt"`. Add `SHOP_NY = { "data" => { "shop" => { "ianaTimezone" => "America/New_York" } } }` and reuse it in the existing "today" test.
+- [x] **Step 5: Write the `daily_units` tests** in `shopify_store_data_test.rb`. Give the `order` helper a `processed_at: "2026-11-05T15:00:00Z"` keyword that it puts under `"processedAt"`. Add `SHOP_NY = { "data" => { "shop" => { "ianaTimezone" => "America/New_York" } } }` and reuse it in the existing "today" test.
 
 ```ruby
 test "daily units are counted per shop-local day" do
@@ -448,8 +448,8 @@ test "looks up the time zone once" do
 end
 ```
 
-- [ ] **Step 6: Run them.** `bin/rails test test/services/shopify_store_data_test.rb` → the 3 new tests FAIL (`NoMethodError: daily_units`).
-- [ ] **Step 7: Implement** per the Interfaces block:
+- [x] **Step 6: Run them.** `bin/rails test test/services/shopify_store_data_test.rb` → the 3 new tests FAIL (`NoMethodError: daily_units`).
+- [x] **Step 7: Implement** per the Interfaces block:
   - Add `processedAt` to `ORDERS_QUERY`'s order nodes.
   - Add the shared private method that returns the sold lines.
   - Memoize the time zone.
@@ -457,7 +457,7 @@ end
 
   Run the file again → all PASS, the old tests included.
 
-- [ ] **Step 8: Write the endpoint tests** in `forecasts_controller_test.rb`. The setup's `@data` stub gains `daily_units: { Date.new(2026, 11, 10) => 6 }`.
+- [x] **Step 8: Write the endpoint tests** in `forecasts_controller_test.rb`. The setup's `@data` stub gains `daily_units: { Date.new(2026, 11, 10) => 6 }`.
 
 ```ruby
 test "returns sales history" do
@@ -487,8 +487,8 @@ test "sales history returns 502 when Shopify fails" do
 end
 ```
 
-- [ ] **Step 9: Run them.** `bin/rails test test/controllers/forecasts_controller_test.rb` → the 4 new tests FAIL, because there is no route yet and the catch-all route answers instead.
-- [ ] **Step 10: Implement:**
+- [x] **Step 9: Run them.** `bin/rails test test/controllers/forecasts_controller_test.rb` → the 4 new tests FAIL, because there is no route yet and the catch-all route answers instead.
+- [x] **Step 10: Implement:**
   - Add `get "/sales_history", to: "forecasts#sales_history"` inside the `scope path: :api` block.
   - Add a `sales_history` action whose Shopify calls sit inside `with_token_refetch`.
   - Add a private `store_data` that builds the client for both actions.
@@ -496,7 +496,7 @@ end
 
   Run the file again → all PASS, including the old 502 and 401-retry tests.
 
-- [ ] **Step 11: Seed the older orders.** In `seed_scenario_test.rb`:
+- [x] **Step 11: Seed the older orders.** In `seed_scenario_test.rb`:
   - Add a helper `recent(orders)` that keeps orders whose `processed_at.to_date >= NOW.to_date - (Forecast::WINDOW_DAYS - 1)`.
   - Add a `totals(orders)` helper, made from the existing group-and-sum code.
   - Change the tests as below.
@@ -523,9 +523,9 @@ end
 
   Run again → PASS.
 
-- [ ] **Step 12: Full suite.** `bin/rails test` → 44 runs, 0 failures. Commit: `git commit -m "feat: add /api/sales_history endpoint"`.
+- [x] **Step 12: Full suite.** `bin/rails test` → 44 runs, 0 failures. Commit: `git commit -m "feat: add /api/sales_history endpoint"`.
 
-- [ ] **Step 13: Frontend.** Read the `dataviz` skill before writing the chart.
+- [x] **Step 13: Frontend.** Read the `dataviz` skill before writing the chart.
   - `utils/fetchJson.js`: move `FALLBACK_ERROR`, the App Bridge comment, and the body of `fetchForecast` here as `export async function fetchJson(url)`. `index.jsx` uses `queryFn: () => fetchJson("/api/forecast")`.
   - `components/SalesChart.jsx` is an inline SVG with no chart library:
     - Attributes: `viewBox`, `width="100%"`, `role="img"`, `aria-label={description}`.
@@ -545,7 +545,7 @@ end
     - `HomePage` keeps `selected` in `useState(null)` and renders `<SalesHistoryModal row={selected} onClose={() => setSelected(null)} />`.
   - Verify from `web/frontend`: `npm run build` → builds, and `npx prettier --check pages components utils` → clean. Commit: `git commit -m "feat: add sales history window"`.
 
-- [ ] **Step 14: Manual check (Muhammad).**
+- [x] **Step 14: Manual check (Muhammad).**
   - Claude first re-seeds: `env $(shopify app env show | grep =) bin/rails restock:seed SHOP=ridgeline-coffee-co-3j14nuup.myshopify.com`. That's 38 orders, about 8 minutes (after the 2026-11-05 feedback changes; see the ledger).
   - Muhammad then opens the app with `shopify app dev` and checks:
     - The table still matches the spec's seed table.
@@ -560,7 +560,7 @@ end
     - The Tab key reaches a badge, and Enter opens it.
   - These values hold on the seed day only.
 
-- [ ] **Step 15: Review and explain.**
+- [x] **Step 15: Review and explain.**
   - Run `ponytail:ponytail-review` on the task's commits.
   - Add a study guide section covering:
     - the second action and `rescue_from`
@@ -614,14 +614,14 @@ Spec: "Dark mode" (bounded change, filter version approved in chat 2026-11-05).
 **Files:**
 - Create: `docs/testing.md` (checklist with results and date)
 
-- [ ] **Step 1: Fresh install.** Uninstall and reinstall the app on the dev store; run `restock:seed`. Expected: table matches the spec's seed table, and Cold Brew's sales window tabs read 20, 60 and 84 sold.
-- [ ] **Step 2: Live sale.** In admin, create an order for 3 × "Cold Brew Can" and mark it paid. Refresh. Expected: stock 3, still Critical (about 1 day left: 63 sold ÷ 30 = 2.1 a day); its sales window shows "23 sold in the last 7 days".
-- [ ] **Step 3: Restock.** Set "Dark Roast Beans (340g)" stock to 100. Refresh. Expected: risk changes from warning to ok.
-- [ ] **Step 4: Empty state.** On a second dev store with no products, install and open. Expected: "No products yet". *(Replaced 2026-11-15 at Muhammad's choice by a smoke-test check that renders zero rows; see `docs/testing.md`.)*
-- [ ] **Step 5: Error state.** Temporarily make the endpoint raise (or stop the backend). Expected: error banner, no crash; then revert.
-- [ ] **Step 6: Full test suite.** `bin/rails test` → all PASS. Record counts in `docs/testing.md`.
-- [ ] **Step 7: Whole-repo audit.** Run `ponytail:ponytail-audit`. Record findings and decisions in `docs/testing.md`.
-- [ ] **Step 8: Fix** anything that failed or that the audit found, with a regression test where the fix touches Ruby code. Re-run `bin/rails test` → PASS. Commit: `git commit -m "test: record dev testing and audit results"`.
+- [x] **Step 1: Fresh install.** Uninstall and reinstall the app on the dev store; run `restock:seed`. Expected: table matches the spec's seed table, and Cold Brew's sales window tabs read 20, 60 and 84 sold.
+- [x] **Step 2: Live sale.** In admin, create an order for 3 × "Cold Brew Can" and mark it paid. Refresh. Expected: stock 3, still Critical (about 1 day left: 63 sold ÷ 30 = 2.1 a day); its sales window shows "23 sold in the last 7 days".
+- [x] **Step 3: Restock.** Set "Dark Roast Beans (340g)" stock to 100. Refresh. Expected: risk changes from warning to ok.
+- [x] **Step 4: Empty state.** On a second dev store with no products, install and open. Expected: "No products yet". *(Replaced 2026-11-15 at Muhammad's choice by a smoke-test check that renders zero rows; see `docs/testing.md`.)*
+- [x] **Step 5: Error state.** Temporarily make the endpoint raise (or stop the backend). Expected: error banner, no crash; then revert.
+- [x] **Step 6: Full test suite.** `bin/rails test` → all PASS. Record counts in `docs/testing.md`.
+- [x] **Step 7: Whole-repo audit.** Run `ponytail:ponytail-audit`. Record findings and decisions in `docs/testing.md`.
+- [x] **Step 8: Fix** anything that failed or that the audit found, with a regression test where the fix touches Ruby code. Re-run `bin/rails test` → PASS. Commit: `git commit -m "test: record dev testing and audit results"`.
 
 ---
 
@@ -638,10 +638,10 @@ Muhammad's request (2026-11-15), so the resume can truthfully name TypeScript. N
 - Produces: `Risk`, `ForecastRow`, `ForecastResponse`, `Point`, `SalesRange`, `SalesHistoryResponse` in `types.ts`; `fetchJson<T>(url: string): Promise<T>`.
 - `npm run typecheck` (`tsc --noEmit`) joins the merge checks.
 
-- [ ] **Step 1: Tooling.** Add dev packages `typescript`, `@types/react`, `@types/react-dom`, `@types/node`, and a `tsconfig.json` with `"strict": true`, `"jsx": "react-jsx"`, `"noEmit": true`, `"types": ["vite/client", "node"]`. Add `"typecheck": "tsc --noEmit"`.
-- [ ] **Step 2: Convert.** Rename the files with `git mv` and add types: the API shapes in `types.ts`, prop types on every component, `fetchJson<T>`. No `any`.
-- [ ] **Step 3: Verify.** `npm run typecheck` → no errors; `npm run smoke` → all checks pass; `npm run build` → builds; Prettier clean; `bin/rails test` → all pass. Then Muhammad reloads the app in the admin.
-- [ ] **Step 4: Explain.** Study guide section on TypeScript (what types are, where this app's live, what strict mode catches). Run `ponytail:ponytail-review`, commit, push `dev`, merge per Global Constraints.
+- [x] **Step 1: Tooling.** Add dev packages `typescript`, `@types/react`, `@types/react-dom`, `@types/node`, and a `tsconfig.json` with `"strict": true`, `"jsx": "react-jsx"`, `"noEmit": true`, `"types": ["vite/client", "node"]`. Add `"typecheck": "tsc --noEmit"`.
+- [x] **Step 2: Convert.** Rename the files with `git mv` and add types: the API shapes in `types.ts`, prop types on every component, `fetchJson<T>`. No `any`.
+- [x] **Step 3: Verify.** `npm run typecheck` → no errors; `npm run smoke` → all checks pass; `npm run build` → builds; Prettier clean; `bin/rails test` → all pass. Then Muhammad reloads the app in the admin.
+- [x] **Step 4: Explain.** Study guide section on TypeScript (what types are, where this app's live, what strict mode catches). Run `ponytail:ponytail-review`, commit, push `dev`, merge per Global Constraints.
 
 ---
 
@@ -652,10 +652,10 @@ Muhammad's request (2026-11-15), so the resume can truthfully name TypeScript. N
 - Create: `docs/architecture.md`
 - Finish: `docs/study-guide.md`
 
-- [ ] **Step 1: README** with: one-paragraph pitch (the store-manager story), GIF placeholder, features, how it works (short flow), forecast rules table, setup from a clean Mac (Homebrew → Ruby via mise → Node → Shopify CLI → Partner account → `shopify app dev` → `restock:seed`), running tests, known limitations (generated from `ponytail:ponytail-debt`, plus no hosting).
-- [ ] **Step 2: architecture.md** with: request flow diagram (Mermaid), the two GraphQL queries with their fields, why computed on request (no webhooks or jobs), why 30 days, error handling.
-- [ ] **Step 3: Study guide pass.** Reorder sections to follow a request (admin → React page → route → controller → services → Shopify). Add 10 to 15 likely interview questions with answers that point to specific files.
-- [ ] **Step 4: Check** every claim in README against the code (no invented numbers). Commit: `git commit -m "docs: README, architecture, study guide"`.
+- [x] **Step 1: README** with: one-paragraph pitch (the store-manager story), GIF placeholder, features, how it works (short flow), forecast rules table, setup from a clean Mac (Homebrew → Ruby via mise → Node → Shopify CLI → Partner account → `shopify app dev` → `restock:seed`), running tests, known limitations (generated from `ponytail:ponytail-debt`, plus no hosting).
+- [x] **Step 2: architecture.md** with: request flow diagram (Mermaid), the two GraphQL queries with their fields, why computed on request (no webhooks or jobs), why 30 days, error handling.
+- [x] **Step 3: Study guide pass.** Reorder sections to follow a request (admin → React page → route → controller → services → Shopify). Add 10 to 15 likely interview questions with answers that point to specific files.
+- [x] **Step 4: Check** every claim in README against the code (no invented numbers). Commit: `git commit -m "docs: README, architecture, study guide"`.
 
 ---
 
@@ -667,10 +667,10 @@ Muhammad's request (2026-11-15), so the resume can truthfully name TypeScript. N
 - Create: `docs/demo/script.md`, `docs/demo/demo.gif`
 - Video file stays out of git (link from README once uploaded); add its pattern to `.gitignore`.
 
-- [ ] **Step 1: Write `docs/demo/script.md`:** a shot list for 1 to 2 minutes: products page in admin → open app → walk the table top to bottom → click Cold Brew's badge and switch to 8 weeks → create a 3-unit Cold Brew order → Refresh → numbers change → close on the README.
-- [ ] **Step 2: Re-seed** on recording day.
-- [ ] **Step 3 (you): Record** following the script (macOS Screenshot toolbar, Cmd+Shift+5, "Record Selected Portion").
-- [ ] **Step 4: Make the GIF** from the video with `ffmpeg` (about 15 seconds of the table and refresh, 960 px wide, under 10 MB). Put it in the README. Commit.
+- [ ] *(Not needed: the Playwright capture script took its place.)* **Step 1: Write `docs/demo/script.md`:** a shot list for 1 to 2 minutes: products page in admin → open app → walk the table top to bottom → click Cold Brew's badge and switch to 8 weeks → create a 3-unit Cold Brew order → Refresh → numbers change → close on the README.
+- [x] **Step 2: Re-seed** on recording day.
+- [x] **Step 3 (you): Record** *(done with Playwright, see above)* following the script (macOS Screenshot toolbar, Cmd+Shift+5, "Record Selected Portion").
+- [x] **Step 4: Make the GIF** from the video with `ffmpeg` (about 15 seconds of the table and refresh, 960 px wide, under 10 MB). Put it in the README. Commit.
 
 ---
 
@@ -679,10 +679,10 @@ Muhammad's request (2026-11-15), so the resume can truthfully name TypeScript. N
 **Files:**
 - Modify: the resume generator script on the Windows PC at `C:\Users\Moe\Documents\Resumes\Muhammad\generator\build2.js` (run `node build2.js "<output>.docx"` there), its output `Muhammad Waheed Resume 2026.docx` and `.pdf`. It holds personal contact info, so it never goes in this public repo. Do this step on the PC, or copy the folder to the Mac privately.
 
-- [ ] **Step 1: Make sure the repo is public** (ask Muhammad first if it was created private); it must be public to link from the resume.
-- [ ] **Step 2 (you): Upload the demo video** (YouTube unlisted or similar) and give Claude the link; add it to the README. Commit and push. *(Optional since 2026-12-02: the README now has the demo GIF. Ask Muhammad whether a full video is still wanted.)*
+- [x] **Step 1: Make sure the repo is public** (ask Muhammad first if it was created private); it must be public to link from the resume.
+- [ ] **Step 2 (you): Upload the demo video** (YouTube unlisted or similar) and give Claude the link; add it to the README. Commit and push. *(Skipped 2026-12-02, Muhammad's choice: the README's demo GIF is enough.)*
 - [x] **Step 3: Resume entry.** *(Done 2026-11-15 in the LaTeX resume at `~/Documents/Resumes/latex`, which replaced the Windows generator; no test count, per the recruiter-video bullet rules.)* Replace "Socket-based Snake Game" with "Restock Forecaster | *Ruby on Rails, React, GraphQL, Polaris, Shopify Admin API* | GitHub", dated Nov 2026. Bullets must only state what the code does, for example: embedded Shopify app forecasting stock-outs from 30-day sales velocity; GraphQL Admin API with cursor pagination; Minitest suite (state the real test count from `docs/testing.md`); seed task that builds a reproducible demo store. Rebuild and export; confirm it is still one page.
-- [ ] **Step 4: Show Muhammad** the final resume and README. Done.
+- [x] **Step 4: Show Muhammad** the final resume and README. Done. *(2026-12-02)*
 
 ---
 
