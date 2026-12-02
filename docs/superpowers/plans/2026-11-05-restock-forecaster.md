@@ -661,6 +661,8 @@ Muhammad's request (2026-11-15), so the resume can truthfully name TypeScript. N
 
 ### Task 12: Demo
 
+*Done 2026-12-02 with Playwright instead of a manual recording, at Muhammad's request. A script kept outside the repo drove Chrome through the app in the dev store's admin after a fresh seed, cropped every capture to the app's iframe (no admin chrome or account details), and placed the 3-unit Cold Brew order through the Admin API mid-take. `script.md` and the `.gitignore` entry weren't needed. Results in `docs/demo/`: `demo.gif` (16 s, 960 px, 3.1 MB), `table.png`, `sales-window.png`; all three are in the README.*
+
 **Files:**
 - Create: `docs/demo/script.md`, `docs/demo/demo.gif`
 - Video file stays out of git (link from README once uploaded); add its pattern to `.gitignore`.
@@ -678,8 +680,8 @@ Muhammad's request (2026-11-15), so the resume can truthfully name TypeScript. N
 - Modify: the resume generator script on the Windows PC at `C:\Users\Moe\Documents\Resumes\Muhammad\generator\build2.js` (run `node build2.js "<output>.docx"` there), its output `Muhammad Waheed Resume 2026.docx` and `.pdf`. It holds personal contact info, so it never goes in this public repo. Do this step on the PC, or copy the folder to the Mac privately.
 
 - [ ] **Step 1: Make sure the repo is public** (ask Muhammad first if it was created private); it must be public to link from the resume.
-- [ ] **Step 2 (you): Upload the demo video** (YouTube unlisted or similar) and give Claude the link; add it to the README. Commit and push.
-- [ ] **Step 3: Resume entry.** Replace "Socket-based Snake Game" with "Restock Forecaster | *Ruby on Rails, React, GraphQL, Polaris, Shopify Admin API* | GitHub", dated Nov 2026. Bullets must only state what the code does, for example: embedded Shopify app forecasting stock-outs from 30-day sales velocity; GraphQL Admin API with cursor pagination; Minitest suite (state the real test count from `docs/testing.md`); seed task that builds a reproducible demo store. Rebuild and export; confirm it is still one page.
+- [ ] **Step 2 (you): Upload the demo video** (YouTube unlisted or similar) and give Claude the link; add it to the README. Commit and push. *(Optional since 2026-12-02: the README now has the demo GIF. Ask Muhammad whether a full video is still wanted.)*
+- [x] **Step 3: Resume entry.** *(Done 2026-11-15 in the LaTeX resume at `~/Documents/Resumes/latex`, which replaced the Windows generator; no test count, per the recruiter-video bullet rules.)* Replace "Socket-based Snake Game" with "Restock Forecaster | *Ruby on Rails, React, GraphQL, Polaris, Shopify Admin API* | GitHub", dated Nov 2026. Bullets must only state what the code does, for example: embedded Shopify app forecasting stock-outs from 30-day sales velocity; GraphQL Admin API with cursor pagination; Minitest suite (state the real test count from `docs/testing.md`); seed task that builds a reproducible demo store. Rebuild and export; confirm it is still one page.
 - [ ] **Step 4: Show Muhammad** the final resume and README. Done.
 
 ---

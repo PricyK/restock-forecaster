@@ -4,7 +4,9 @@ A Shopify app that tells a store owner which products are about to run out.
 
 Picture a small coffee shop that sells online through Shopify. The owner reorders every week or two, and the costly mistake is finding out too late that the cold brew is nearly gone. Restock Forecaster opens inside the Shopify admin, reads the store's stock and the last 30 days of sales, and labels every product Out of stock, Critical, Warning, OK, or No recent sales. Clicking a product's badge shows its sales over the last week, month and 8 weeks, and roughly how many days of stock it has left.
 
-<!-- Demo GIF goes here (added with the demo recording). -->
+![The app in the Shopify admin: the at-risk table, Cold Brew Can's sales window, then Refresh after a sale](docs/demo/demo.gif)
+
+Recorded on a development store filled by `restock:seed`. Partway through, an order for 3 Cold Brew Cans was placed off screen. After Refresh, the can's stock reads 3 instead of 6, it has about 1 day left instead of 3, and its window shows 23 sold in the last 7 days instead of 20.
 
 ## Features
 
@@ -13,6 +15,13 @@ Picture a small coffee shop that sells online through Shopify. The owner reorder
 - A sales history window for each product. It opens with a line like "About 3 days of stock left" in the risk's colour, then charts units sold over the last 7 days, 30 days or 8 weeks. The app draws the chart itself in SVG, with descriptions for screen readers, and hovering a point shows its value. Today's point is hollow and joined by a dashed line, since the day isn't over yet.
 - Live data. The page reads everything from Shopify's GraphQL Admin API when it loads or when you press Refresh, and the app keeps no copy of the sales.
 - Demo data in one command: `bin/rails restock:seed` fills a development store with 13 products and 38 backdated orders that cover every risk level.
+
+<p align="center">
+  <img src="docs/demo/sales-window.png" alt="Cold Brew Can's sales window on the 8 weeks tab: about 3 days of stock left, 84 sold in the last 8 weeks" width="300">
+</p>
+<p align="center">
+  <img src="docs/demo/table.png" alt="The at-risk table with summary boxes for 2 out of stock, 3 critical and 3 warning products" width="600">
+</p>
 
 ## How it works
 
