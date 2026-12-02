@@ -1,11 +1,9 @@
+# The app has no live-update channels, so Action Cable runs in-process and needs no Redis.
 development:
-  adapter: redis
-  url: redis://localhost:6379/1
+  adapter: async
 
 test:
   adapter: test
 
 production:
-  adapter: redis
-  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
-  channel_prefix: shopify_app_template_ruby_production
+  adapter: async
