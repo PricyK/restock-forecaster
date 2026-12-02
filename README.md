@@ -16,9 +16,9 @@ Recorded on a development store filled by `restock:seed`. Partway through, an or
 - Live data. The page reads everything from Shopify's GraphQL Admin API when it loads or when you press Refresh, and the app keeps no copy of the sales.
 - Demo data in one command: `bin/rails restock:seed` fills a development store with 13 products and 38 backdated orders that cover every risk level.
 
-<p>
-  <img src="docs/demo/table.png" alt="The at-risk table with summary boxes for 2 out of stock, 3 critical and 3 warning products" width="520">
-  <img src="docs/demo/sales-window.png" alt="Cold Brew Can's sales window on the 8 weeks tab: about 3 days of stock left, 84 sold in the last 8 weeks" width="260">
+<p align="center">
+  <img src="docs/demo/table.png" alt="The at-risk table with summary boxes for 2 out of stock, 3 critical and 3 warning products" width="520" align="middle">
+  <img src="docs/demo/sales-window.png" alt="Cold Brew Can's sales window on the 8 weeks tab: about 3 days of stock left, 84 sold in the last 8 weeks" width="260" align="middle">
 </p>
 
 ## How it works
